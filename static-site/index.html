@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Importador Financeiro</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Importador financeiro</p>
+      <h1>Converter relatórios para Google Sheets</h1>
+      <p class="subtitle">Envie um arquivo por vez, defina seu tipo e revise a prévia antes da exportação.</p>
+    </header>
+
+    <section class="layout">
+      <aside class="panel">
+        <label class="upload" for="file-input">
+          <span class="upload-title">Adicionar arquivo</span>
+          <span class="upload-subtitle">CSV, PDF ou TXT</span>
+          <input id="file-input" type="file" accept=".csv,.pdf,.txt" multiple>
+        </label>
+
+        <div id="file-list" class="file-list"></div>
+
+        <button id="process-button" class="primary" type="button" disabled>Processar arquivo</button>
+      </aside>
+
+      <section class="preview">
+        <div class="preview-header">
+          <div>
+            <h2>Prévia da conversão</h2>
+            <p id="record-count">0 registros</p>
+          </div>
+          <button id="download-button" class="download" type="button" disabled>Baixar CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Origem</th>
+                <th>Tipo</th>
+                <th class="right">Valor</th>
+              </tr>
+            </thead>
+            <tbody id="preview-body">
+              <tr><td colspan="5" class="empty">Adicione e processe um arquivo para visualizar a prévia.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
